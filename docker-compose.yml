@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    container_name: api-rate-limiter
+
+    depends_on:
+      - redis
+
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - .:/app
+
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  redis:
+    image: redis:7-alpine
+    container_name: api-rate-limiter-redis
+
+    ports:
+      - "6379:6379"
+
+    restart: unless-stopped  
